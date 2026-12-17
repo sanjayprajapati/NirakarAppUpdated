@@ -1,0 +1,23 @@
+export const menu = [
+  {name: 'Home', hi: 'मुख्य पृष्ठ', en: 'Home'},
+  {name: 'Satsang', hi: 'सत्संग', en: 'Satsang'},
+  {name: 'Sahitya', hi: 'साहित्य', en: 'Literature'},
+  {name: 'Reflections', hi: 'विचार', en: 'Reflections'},
+  {name: 'Profile', hi: 'प्रोफाइल', en: 'Profile'},
+  {name: 'Events', hi: 'कार्यक्रम', en: 'Events'},
+  {name: 'Bhajan', hi: 'भजन माला', en: 'Bhajan Mala'},
+  {name: 'Quotes', hi: 'अनमोल वचन', en: 'Quotes'},
+  {name: 'Meditation', hi: 'ध्यान', en: 'Meditation'},
+  {name: 'Gallery', hi: 'फोटो गैलरी', en: 'Gallery'},
+  {name: 'YouTube', hi: 'वीडियो', en: 'Videos'},
+  {name: 'KidsEvents', hi: 'बाल खेल प्रतियोगिताएँ', en: 'Kids Events'},
+  {name: 'Games', hi: 'ऑनलाइन गेम्स', en: 'Games'},
+  {name: 'Community', hi: 'सत्संग परिवार', en: 'Community'},
+  {name: 'Membership', hi: 'सदस्यता', en: 'Membership'},
+  {name: 'Donation', hi: 'सहयोग एवं दान', en: 'Donation'},
+  {name: 'Notifications', hi: 'सूचनाएँ', en: 'Notifications'},
+  {name: 'Settings', hi: 'सेटिंग्स', en: 'Settings'},
+  {name: 'About', hi: 'समिति के विषय में', en: 'About'},
+  {name: 'Support', hi: 'सहायता एवं सुझाव', en: 'Support'},
+] as const;
+export type MenuName = typeof menu[number]['name'];

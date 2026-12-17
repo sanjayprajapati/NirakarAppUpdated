@@ -1,20 +1,27 @@
 package com.nirakarsatguru
 
+import android.os.Bundle
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
 import com.facebook.react.defaults.DefaultReactActivityDelegate
 
 class MainActivity : ReactActivity() {
 
-  /**
-   * Returns the name of the main component registered from JavaScript. This is used to schedule
-   * rendering of the component.
-   */
-  override fun getMainComponentName(): String = "NirakarAppUpdated"
+    override fun onCreate(savedInstanceState: Bundle?) {
 
-  /**
-   * Returns the instance of the [ReactActivityDelegate].
-   */
-  override fun createReactActivityDelegate(): ReactActivityDelegate =
-      DefaultReactActivityDelegate(this, mainComponentName)
+        installSplashScreen()
+
+        super.onCreate(savedInstanceState)
+    }
+
+    override fun getMainComponentName(): String =
+        "NirakarAppUpdated"
+
+    override fun createReactActivityDelegate(): ReactActivityDelegate =
+        DefaultReactActivityDelegate(
+            this,
+            mainComponentName
+        )
 }

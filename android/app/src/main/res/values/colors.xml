@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="splash_background">#FAF8F3</color>
+    <color name="app_background">#FAF8F3</color>
+
+    <color name="brand_primary">#805A35</color>
+    <color name="brand_secondary">#C49A60</color>
+
+    <color name="text_primary">#252525</color>
+
+</resources>

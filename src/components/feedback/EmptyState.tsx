@@ -1,0 +1,1 @@
+import React from 'react';import AppText from '@/components/common/AppText';export default function EmptyState({message}:{message:string}){return <AppText muted style={{textAlign:'center',padding:24}}>{message}</AppText>;}

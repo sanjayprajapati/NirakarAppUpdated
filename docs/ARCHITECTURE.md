@@ -1,0 +1,2 @@
+# Architecture
+Feature modules own screens, components, endpoints and types. Shared components depend on theme, not features. RTK Query endpoints should use baseApi.injectEndpoints. Preferences alone are persisted; never store secrets in AsyncStorage. Firebase authentication and protected API headers are deferred. Navigation is deferred. kidsEvents and games are separate existing feature folders; no gameplay or registration functionality is implemented here.

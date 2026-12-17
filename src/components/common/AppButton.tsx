@@ -1,0 +1,4 @@
+import React from 'react';
+import {Pressable,ActivityIndicator,Text} from 'react-native';
+import {useTheme} from '@/theme';
+export default function AppButton({title,onPress,disabled=false,loading=false}:{title:string;onPress:()=>void;disabled?:boolean;loading?:boolean}){const {colors,radius}=useTheme();return <Pressable accessibilityRole="button" accessibilityState={{disabled:disabled||loading,busy:loading}} disabled={disabled||loading} onPress={onPress} style={({pressed})=>({minHeight:48,padding:12,borderRadius:radius.md,backgroundColor:colors.primary,alignItems:'center',justifyContent:'center',opacity:disabled||loading?0.5:pressed?0.8:1})}>{loading?<ActivityIndicator color={colors.onPrimary}/>:<Text style={{color:colors.onPrimary,fontSize:16,fontWeight:'600'}}>{title}</Text>}</Pressable>;}

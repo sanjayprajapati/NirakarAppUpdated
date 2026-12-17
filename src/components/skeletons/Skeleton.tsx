@@ -1,0 +1,1 @@
+import React from 'react';import {View} from 'react-native';import {useTheme} from '@/theme';export default function Skeleton({height=20}:{height?:number}){const {colors}=useTheme();return <View accessible={false} style={{height,backgroundColor:colors.skeleton,borderRadius:8}}/>;}

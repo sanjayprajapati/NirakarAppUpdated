@@ -1,0 +1,2 @@
+import React from 'react';import {TextInput,type TextInputProps} from 'react-native';import {useTheme} from '@/theme';
+export default function AppInput({style,...props}:TextInputProps){const {colors,radius}=useTheme();return <TextInput placeholderTextColor={colors.muted} {...props} style={[{minHeight:48,padding:12,borderWidth:1,borderColor:colors.border,borderRadius:radius.md,color:colors.text,backgroundColor:colors.surface,fontSize:16},style]}/>;}

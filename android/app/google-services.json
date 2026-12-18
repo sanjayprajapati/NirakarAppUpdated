@@ -1,0 +1,63 @@
+{
+  "project_info": {
+    "project_number": "296570904864",
+    "project_id": "nirakarsatguru-auth",
+    "storage_bucket": "nirakarsatguru-auth.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:296570904864:android:a036a0b56b265b6716f745",
+        "android_client_info": {
+          "package_name": "com.nirakarsatguru"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "296570904864-1k0j8svb7flt6fbtrdm2ccjh06i86iu2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.nirakarsatguru",
+            "certificate_hash": "69267679856b333a7db1b9479277e7007c673cae"
+          }
+        },
+        {
+          "client_id": "296570904864-pnvacemvpe01hjabdalj012489tn4554.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.nirakarsatguru",
+            "certificate_hash": "73a46f7a3e8e9530b6a82160f6435f29748e8b21"
+          }
+        },
+        {
+          "client_id": "296570904864-snhvk52l4smo9lajarm7a42o9gv1jd6f.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.nirakarsatguru",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "296570904864-ikt4cbhj55l16ngpa44ppba0sd74ruos.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB_3XXXv2trC_lMcpoAsJNnILsrSVDPZU4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "296570904864-ikt4cbhj55l16ngpa44ppba0sd74ruos.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

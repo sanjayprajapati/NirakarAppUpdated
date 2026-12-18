@@ -1,3 +1,4 @@
+import auth from '@/features/auth/session';
 import {configureStore, combineReducers} from '@reduxjs/toolkit';
 import {persistReducer,persistStore,FLUSH,REHYDRATE,PAUSE,PERSIST,PURGE,REGISTER} from 'redux-persist';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -14,6 +15,7 @@ const persistedPreferencesReducer = persistReducer(
 );
 
 const rootReducer = combineReducers({
+  auth,
   preferences: persistedPreferencesReducer,
   [baseApi.reducerPath]: baseApi.reducer,
 });

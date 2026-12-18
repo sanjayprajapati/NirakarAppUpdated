@@ -1,3 +1,6 @@
+import React from 'react';
+import {AuthGuard,LogoutButton} from '../guards/AuthGuard';
+import {protectedScreens} from './accessPolicy';
 import HomeScreen from '@/features/home/screens/HomeScreen';
 import SatsangScreen from '@/features/satsang/screens/SatsangScreen';
 import SahityaScreen from '@/features/books/screens/SahityaScreen';
@@ -18,4 +21,6 @@ import NotificationsScreen from '@/features/notifications/screens/NotificationsS
 import SettingsScreen from '@/features/settings/screens/SettingsScreen';
 import AboutScreen from '@/features/about/screens/AboutScreen';
 import SupportScreen from '@/features/support/screens/SupportScreen';
-export const screens = {Home: HomeScreen, Satsang: SatsangScreen, Sahitya: SahityaScreen, Reflections: ReflectionsScreen, Profile: ProfileScreen, Events: EventsScreen, Bhajan: BhajanScreen, Quotes: QuotesScreen, Meditation: MeditationScreen, Gallery: GalleryScreen, YouTube: YouTubeScreen, KidsEvents: KidsEventsScreen, Games: GamesScreen, Community: CommunityScreen, Membership: MembershipScreen, Donation: DonationScreen, Notifications: NotificationsScreen, Settings: SettingsScreen, About: AboutScreen, Support: SupportScreen};
+const rawScreens = {Home: HomeScreen, Satsang: SatsangScreen, Sahitya: SahityaScreen, Reflections: ReflectionsScreen, Profile: ProfileScreen, Events: EventsScreen, Bhajan: BhajanScreen, Quotes: QuotesScreen, Meditation: MeditationScreen, Gallery: GalleryScreen, YouTube: YouTubeScreen, KidsEvents: KidsEventsScreen, Games: GamesScreen, Community: CommunityScreen, Membership: MembershipScreen, Donation: DonationScreen, Notifications: NotificationsScreen, Settings: SettingsScreen, About: AboutScreen, Support: SupportScreen};
+
+export const screens=Object.fromEntries(Object.entries(rawScreens).map(([name,Screen])=>[name,protectedScreens.has(name as keyof typeof rawScreens)?()=>React.createElement(AuthGuard,null,React.createElement(Screen),name==='Profile'?React.createElement(LogoutButton):null):Screen])) as typeof rawScreens;

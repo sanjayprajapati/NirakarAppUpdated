@@ -1,3 +1,5 @@
-import React from 'react';
-import {FeaturePlaceholder} from '@/navigation/components/FeaturePlaceholder';
-export default function AboutScreen() {return <FeaturePlaceholder name="About"/>;}
+import React,{useState} from 'react';
+import {View,Alert,ActivityIndicator} from 'react-native';
+import {useAppSelector,useAppDispatch} from '@/store';
+import {Page,Card,Picture,LinkButton,Field,Collection,AppText,AppButton,useWords,useContentReadQuery,useContentWriteMutation,type Row} from '../../shared/ContentUI';
+function TextTree({value}:{value:unknown}):React.JSX.Element|null{if(typeof value==='string')return <AppText>{value}</AppText>;if(Array.isArray(value))return <>{value.map((v,i)=><TextTree key={i} value={v}/>)}</>;if(value&&typeof value==='object')return <>{Object.entries(value).filter(([k])=>!['_id','__v'].includes(k)).map(([k,v])=><View key={k}><TextTree value={v}/></View>)}</>;return null;}export default function AboutScreen(){const w=useWords();const q=useContentReadQuery('about-us');return <Page refresh={()=>{void q.refetch();}} busy={q.isFetching}><Card><AppText variant='heading'>{w('श्री महताब जनकल्याण आध्यात्मिक सत्संग समिति','Shree Mahatab Jankalyan Adhyatmik Satsang Samiti')}</AppText>{q.isError?<AppText>{w('विवरण उपलब्ध नहीं','Details unavailable')}</AppText>:<TextTree value={q.currentData?.data}/>}</Card></Page>;}

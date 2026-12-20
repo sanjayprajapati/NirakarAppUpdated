@@ -1,3 +1,5 @@
-import React from 'react';
-import {FeaturePlaceholder} from '@/navigation/components/FeaturePlaceholder';
-export default function EventsScreen() {return <FeaturePlaceholder name="Events"/>;}
+import React,{useState} from 'react';
+import {View,Alert,ActivityIndicator} from 'react-native';
+import {useAppSelector,useAppDispatch} from '@/store';
+import {Page,Card,Picture,LinkButton,Field,Collection,AppText,AppButton,useWords,useContentReadQuery,useContentWriteMutation,type Row} from '../../shared/ContentUI';
+export default function EventsScreen(){const w=useWords();const signed=useAppSelector(s=>s.auth.verified);return <Collection path='events' field='result' paged={true} render={r=><Card><Picture url={r.banner?.url}/><AppText variant='heading'>{r.name}</AppText><AppText>{String(r.date||'').slice(0,10)} · {r.time}</AppText><AppText>{r.place}</AppText><LinkButton url={r.googleMapUrl} title={w('स्थान','Directions')}/>{signed&&<LinkButton url={r.zoomLink} title={w('सत्संग से जुड़ें','Join satsang')}/>} </Card>}/>;}

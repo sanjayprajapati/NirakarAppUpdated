@@ -13,6 +13,7 @@
   "dependencies": {
     "@react-native-async-storage/async-storage": "^3.2.1",
     "@react-native-firebase/app": "^20.1.0",
+    "@react-native-firebase/app-check": "20.1.0",
     "@react-native-firebase/auth": "^20.1.0",
     "@react-native-google-signin/google-signin": "^17.0.0",
     "@react-native/new-app-screen": "0.89.1",
@@ -45,7 +46,7 @@
     "@types/react": "^19.2.0",
     "@types/react-test-renderer": "^19.1.0",
     "babel-plugin-module-resolver": "^5.0.0",
-    "eslint": "^10.17.0",
+    "eslint": "9.39.5",
     "jest": "^25.0.0",
     "prettier": "2.8.8",
     "react-test-renderer": "19.3.0",

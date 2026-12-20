@@ -1,3 +1,5 @@
-import React from 'react';
-import {FeaturePlaceholder} from '@/navigation/components/FeaturePlaceholder';
-export default function CommunityScreen() {return <FeaturePlaceholder name="Community"/>;}
+import React,{useState} from 'react';
+import {View,Alert,ActivityIndicator} from 'react-native';
+import {useAppSelector,useAppDispatch} from '@/store';
+import {Page,Card,Picture,LinkButton,Field,Collection,AppText,AppButton,useWords,useContentReadQuery,useContentWriteMutation,type Row} from '../../shared/ContentUI';
+export default function CommunityScreen(){const w=useWords();const u=useAppSelector(s=>s.auth.session?.user);const [name,N]=useState(u?.name||'');const [email,E]=useState(u?.email||'');const [gender,G]=useState('');const [location,L]=useState('');const [send,m]=useContentWriteMutation();return <Page><Card><Field label={w('पूरा नाम','Full name')} value={name} onChangeText={N}/><Field label='Email' value={email} onChangeText={E}/>{['पुरुष','महिला','अन्य'].map((g,i)=><AppButton key={g} title={(gender===g?'✓ ':'')+w(g,['Male','Female','Other'][i])} onPress={()=>G(g)}/>)}<Field label={w('स्थान','Location')} value={location} onChangeText={L}/><AppButton loading={m.isLoading} disabled={!name.trim()||!email.trim()||!gender||!location.trim()} title={w('जुड़ें','Join')} onPress={()=>{void send({url:'join-us',method:'POST',body:{fullName:name.trim(),email:email.trim(),gender,location:location.trim()}}).unwrap().then(()=>Alert.alert(w('आवेदन भेजा गया','Application sent'))).catch(()=>Alert.alert(w('आवेदन असफल','Application failed')));}}/></Card></Page>;}

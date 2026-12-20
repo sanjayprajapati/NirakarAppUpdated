@@ -1,3 +1,5 @@
-import React from 'react';
-import {FeaturePlaceholder} from '@/navigation/components/FeaturePlaceholder';
-export default function ProfileScreen() {return <FeaturePlaceholder name="Profile"/>;}
+import React,{useState} from 'react';
+import {View,Alert,ActivityIndicator} from 'react-native';
+import {useAppSelector,useAppDispatch} from '@/store';
+import {Page,Card,Picture,LinkButton,Field,Collection,AppText,AppButton,useWords,useContentReadQuery,useContentWriteMutation,type Row} from '../../shared/ContentUI';
+export default function ProfileScreen(){const w=useWords();const q=useContentReadQuery('user/me');const u=q.currentData?.user;return <Page refresh={()=>{void q.refetch();}} busy={q.isFetching}>{q.isError?<AppText>{w('प्रोफाइल उपलब्ध नहीं','Profile unavailable')}</AppText>:<Card><Picture url={u?.avatar?.url}/><AppText variant='heading'>{u?.name}</AppText><AppText>{u?.email}</AppText><AppText>{u?.mobile}</AppText><AppText>{u?.membershipTier} · {u?.membershipStatus}</AppText></Card>}</Page>;}

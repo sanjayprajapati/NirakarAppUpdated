@@ -1,3 +1,5 @@
-import React from 'react';
-import {FeaturePlaceholder} from '@/navigation/components/FeaturePlaceholder';
-export default function SahityaScreen() {return <FeaturePlaceholder name="Sahitya"/>;}
+import React,{useState} from 'react';
+import {View,Alert,ActivityIndicator} from 'react-native';
+import {useAppSelector,useAppDispatch} from '@/store';
+import {Page,Card,Picture,LinkButton,Field,Collection,AppText,AppButton,useWords,useContentReadQuery,useContentWriteMutation,type Row} from '../../shared/ContentUI';
+export default function SahityaScreen(){const w=useWords();const [category,C]=useState('');const [item,I]=useState('');const q=useContentReadQuery('mobile/items/'+encodeURIComponent(item),{skip:!item});if(item)return <Page><AppButton title={w('वापस','Back')} onPress={()=>I('')}/>{q.isFetching?<ActivityIndicator/>:q.isError?<AppButton title={w('पुनः प्रयास','Retry')} onPress={()=>{void q.refetch();}}/>:<Card><AppText variant='heading'>{q.currentData?.content?.title}</AppText><AppText>{q.currentData?.content?.text_content}</AppText><LinkButton url={q.currentData?.content?.media_url} title={w('मीडिया खोलें','Open media')}/></Card>}</Page>;return <View style={{flex:1}}>{!!category&&<AppButton title={w('श्रेणियाँ','Categories')} onPress={()=>C('')}/>}<Collection key={category} path={category?'mobile/categories/'+encodeURIComponent(category)+'/items':'mobile/categories'} field={category?'items':'categories'} render={r=><Card><Picture url={r.imageUrl}/><AppText>{r.description}</AppText><AppButton title={r.name||r.title} onPress={()=>category?I(r.slug):C(r.slug)}/></Card>}/></View>;}

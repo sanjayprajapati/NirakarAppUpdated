@@ -1,0 +1,16 @@
+import React,{useEffect,useState,useRef} from 'react';
+import {AppState,View} from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {useAppSelector} from '@/store';
+import {AppButton,AppText,Card,useWords} from '../../shared/ContentUI';
+type Entry={id:string;at:number;minutes:number};
+export default function MeditationTimer(){const user=useAppSelector(s=>s.auth.session?.user._id);return <Timer key={user||'guest'} user={user||'guest'}/>;}
+function Timer({user}:{user:string}){
+ const w=useWords(),key='nirakar.meditation.v1:'+user;
+ const [minutes,M]=useState(10),[remaining,R]=useState(600),[deadline,D]=useState<number|null>(null),[complete,C]=useState(false),[history,H]=useState<Entry[]>([]),[ready,Q]=useState(false),[failed,F]=useState(false);
+ const recorded=useRef(false), entries=useRef<Entry[]>([]);
+ useEffect(()=>{let live=true;AsyncStorage.getItem(key).then(raw=>{if(!live)return;const parsed=JSON.parse(raw||'[]');if(!Array.isArray(parsed))throw Error('history');entries.current=parsed.filter(e=>e&&typeof e.at==='number'&&typeof e.minutes==='number'&&typeof e.id==='string');H(entries.current);Q(true);}).catch(()=>{if(live)F(true);});return()=>{live=false;};},[key]);
+ useEffect(()=>{if(deadline===null)return;const tick=()=>{const left=Math.max(0,Math.ceil((deadline-Date.now())/1000));R(left);if(left===0){D(null);C(true);if(!recorded.current){recorded.current=true;const next=[{id:String(deadline),at:deadline,minutes},...entries.current];entries.current=next;H(next);void AsyncStorage.setItem(key,JSON.stringify(next)).catch(()=>F(true));}}};tick();const timer=setInterval(tick,250);const sub=AppState.addEventListener('change',tick);return()=>{clearInterval(timer);sub.remove();};},[deadline,key,minutes]);
+ const reset=(m:number)=>{D(null);M(m);R(m*60);C(false);recorded.current=false;};
+ return <Card><AppText variant="heading">{w('स्वयं ध्यान','Self meditation')}</AppText><View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>{[5,10,15,20,30].map(m=><AppButton key={m} disabled={deadline!==null} title={`${m===minutes?'✓ ':''}${m} ${w('मिनट','min')}`} onPress={()=>reset(m)}/>)}</View><AppText variant="heading">{String(Math.floor(remaining/60)).padStart(2,'0')}:{String(remaining%60).padStart(2,'0')}</AppText>{complete?<AppText>{w('ध्यान सत्र पूर्ण हुआ।','Meditation session completed.')}</AppText>:<AppButton disabled={!ready} title={deadline!==null?w('रोकें','Pause'):w('आरंभ / जारी रखें','Start / resume')} onPress={()=>{if(deadline!==null){const left=Math.max(0,Math.ceil((deadline-Date.now())/1000));if(left>0){R(left);D(null);}}else if(remaining>0)D(Date.now()+remaining*1000);}}/>}<AppButton title={w('पुनः आरंभ','Reset')} onPress={()=>reset(minutes)}/><AppText variant="heading">{w('ध्यान का इतिहास','Meditation history')}</AppText><AppText>{w('पूर्ण सत्र','Completed sessions')}: {history.length} · {w('कुल मिनट','Total minutes')}: {history.reduce((n,e)=>n+e.minutes,0)}</AppText>{history.slice(0,10).map(e=><AppText key={e.id}>{new Date(e.at).toLocaleDateString()} — {e.minutes} {w('मिनट','min')}</AppText>)}{failed&&<AppText>{w('इतिहास सुरक्षित करने या पढ़ने में समस्या।','Unable to read or save history.')}</AppText>}</Card>;
+}

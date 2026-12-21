@@ -1,3 +1,4 @@
-import React from 'react';
-import {FeaturePlaceholder} from '@/navigation/components/FeaturePlaceholder';
-export default function GamesScreen() {return <FeaturePlaceholder name="Games"/>;}
+import React,{useState} from 'react';
+import {Page,Card,AppText,AppButton,useWords} from '../../shared/ContentUI';
+const question=()=>[1+Math.floor(Math.random()*12),1+Math.floor(Math.random()*12)];
+export default function GamesScreen(){const w=useWords();const [q,Q]=useState(question);const [score,S]=useState(0);const [count,C]=useState(0);const [feedback,F]=useState('');const sum=q[0]+q[1];const options=[sum-1,sum,sum+2].sort((a,b)=>((a+q[0])%3)-((b+q[0])%3));return <Page><Card><AppText variant="heading">{w('गणित अभ्यास','Math practice')}</AppText><AppText>{score}/{count}</AppText><AppText variant="heading">{q[0]} + {q[1]} = ?</AppText>{options.map(n=><AppButton key={n} title={String(n)} onPress={()=>{C(x=>x+1);if(n===sum)S(x=>x+1);F(n===sum?w('सही उत्तर','Correct'):w('सही उत्तर: ','Correct answer: ')+sum);Q(question());}}/>)}<AppText>{feedback}</AppText><AppButton title={w('फिर शुरू करें','Restart')} onPress={()=>{S(0);C(0);F('');Q(question());}}/></Card></Page>}

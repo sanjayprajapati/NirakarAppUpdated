@@ -1,5 +1,5 @@
+import {BackgroundAudio,AudioControls} from '../../shared/BackgroundAudio';
 import React,{useState} from 'react';
-import {View,Alert,ActivityIndicator} from 'react-native';
-import {useAppSelector,useAppDispatch} from '@/store';
-import {Page,Card,Picture,LinkButton,Field,Collection,AppText,AppButton,useWords,useContentReadQuery,useContentWriteMutation,type Row} from '../../shared/ContentUI';
-export default function BhajanScreen(){const w=useWords();return <Collection path='all-bhajans' field='result' paged={true} render={r=><Card><Picture url={r.coverImage}/><AppText variant='heading'>{r.title}</AppText><AppText muted>{r.author}</AppText><AppText>{r.content}</AppText><LinkButton url={r.audio} title={w('सुनें','Listen')}/></Card>}/>;}
+import {View} from 'react-native';
+import {Card,Picture,LinkButton,Field,Collection,AppText,AppButton,useWords,ShareButton} from '../../shared/ContentUI';
+export default function BhajanScreen(){const w=useWords();const [draft,D]=useState(''),[term,T]=useState('');const path=term?'bhajans?title='+encodeURIComponent(term):'all-bhajans';return <View style={{flex:1}}><AudioControls/><View style={{padding:12,gap:8}}><Field value={draft} onChangeText={D} label={w('भजन खोजें','Search bhajans')}/><AppButton title={w('खोजें','Search')} onPress={()=>T(draft.trim())}/>{!!term&&<AppButton title={w('सभी भजन','All bhajans')} onPress={()=>{D('');T('');}}/>}</View><Collection key={path} path={path} field='result' paged render={r=><Card><Picture url={r.coverImage}/><AppText variant='heading'>{r.title}</AppText><AppText muted>{r.author}</AppText><AppText>{r.content}</AppText><BackgroundAudio url={r.audio} title={String(r.title||w('भजन','Bhajan'))}/><ShareButton text={[r.title,r.content,r.author].filter(Boolean).join('\n')}/></Card>}/></View>;}

@@ -8,7 +8,12 @@ import {baseApi} from '@/services/api/baseApi';
 const persistedPreferencesReducer = persistReducer(
   {
     key: 'preferences',
-    version: 1,
+    version: 2,
+    migrate: async state => {
+      if (!state || state._persist.version >= 2) return state;
+      const old = state as typeof state & {mode?: string};
+      return {...old, mode: old.mode === "dark" ? "darkPremium" : "natural"};
+    },
     storage: AsyncStorage,
   },
   preferences,

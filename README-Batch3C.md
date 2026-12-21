@@ -1,0 +1,7 @@
+# Batch 3C
+Overlay on Batch 3B, from project root. Back up source and package.json/index.js first. Run `node scripts/install-batch3c.cjs`, `npm install`, then `npx tsc --noEmit`. Android rebuild required later. Existing index.js is not included in the supplied archive; the script appends registration and backs it up. If an existing playback service is present, review it manually. Do not run the script in the extracted standalone folder.
+
+PDF: HTTPS direct PDF URLs only, no auth headers forwarded, certificate validation enabled, no persistent PDF cache. Last page stored locally per account and item. External viewer remains available. Non-PDF files may fail in reader. 
+Bhajan: native Track Player service, notification play/pause/stop/seek, in-screen controls; public bhajan only. Playback stops on app task removal by design. Android notification permission and foreground service merged manifest must be verified during build/testing. No changes to protected satsang audio. 
+Meditation: completed sessions stored locally per account, total and last ten shown; no server sync. Timer must remain mounted; process death or navigation away can lose unfinished sessions. No background alarm. 
+Native package versions are proposed, not resolved or tested in this environment. Verify React Native 0.89 compatibility, Android build, merged manifest, and 16 KB ELF and ZIP alignment before release. If Track Player 4.x fails with new architecture, revisit native integration rather than disabling security or compatibility. No build/typecheck executed here. 

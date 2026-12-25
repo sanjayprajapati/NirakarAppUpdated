@@ -1,3 +1,5 @@
 import React from 'react';
-import {FeaturePlaceholder} from '@/navigation/components/FeaturePlaceholder';
-export default function NotificationsScreen() {return <FeaturePlaceholder name="Notifications"/>;}
+import {ActivityIndicator} from 'react-native';
+import {Page,Card,AppText,AppButton,LinkButton,useWords} from '../../shared/ContentUI';
+import {useNotices} from '../components/useNotices';
+export default function NotificationsScreen(){const w=useWords(),{q,rows,read,mark}=useNotices();return <Page refresh={()=>{void q.refetch();}} busy={q.isFetching}><AppButton title={w('सभी पढ़ें','Mark all read')} onPress={()=>{void mark(rows.map(r=>r._id));}}/>{q.isLoading?<ActivityIndicator/>:q.isError?<AppText>{w('सूचनाएँ लोड नहीं हुईं','Unable to load notifications')}</AppText>:rows.length===0?<AppText muted>{w('कोई सूचना नहीं','No notifications')}</AppText>:rows.map(r=><Card key={r._id}><AppText variant="heading">{w(r.titleHi,r.titleEn||r.titleHi)}</AppText><AppText>{w(r.bodyHi,r.bodyEn||r.bodyHi)}</AppText><AppText muted>{new Date(r.startAt).toLocaleString()}</AppText>{!read.includes(r._id)&&<AppButton title={w('पढ़ लिया','Mark read')} onPress={()=>{void mark([r._id]);}}/>}<LinkButton url={r.link} title={w('और जानें','Learn more')}/></Card>)}</Page>;}

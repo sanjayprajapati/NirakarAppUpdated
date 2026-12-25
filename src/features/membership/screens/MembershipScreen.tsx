@@ -1,5 +1,3 @@
-import React,{useState} from 'react';
-import {View,Alert,ActivityIndicator} from 'react-native';
-import {useAppSelector,useAppDispatch} from '@/store';
-import {Page,Card,Picture,LinkButton,Field,Collection,AppText,AppButton,useWords,useContentReadQuery,useContentWriteMutation,type Row} from '../../shared/ContentUI';
-export default function MembershipScreen(){return <Collection path='membership/history' field='memberships' paged={false} render={r=><Card><AppText variant='heading'>{r.membershipTier}</AppText><AppText>₹{Number(r.amount||0)/100} · {r.status}</AppText><AppText>{String(r.purchasedAt||'').slice(0,10)}</AppText></Card>}/>;}
+import React from 'react';
+import {Card,Collection,AppText,useWords,useContentReadQuery} from '../../shared/ContentUI';
+export default function MembershipScreen(){const w=useWords(),q=useContentReadQuery('user/me'),u=q.currentData?.user;return <Collection path='membership/history' field='memberships' paged={false} header={<><Card><AppText variant='heading'>{w('वर्तमान सदस्यता','Current membership')}</AppText>{q.isLoading?<AppText>{w('लोड हो रहा है','Loading')}</AppText>:q.isError||!u?<AppText>{w('स्थिति उपलब्ध नहीं','Status unavailable')}</AppText>:<><AppText>{w('श्रेणी','Tier')}: {u.membershipTier||'—'}</AppText><AppText>{w('स्थिति','Status')}: {u.membershipStatus||'—'}</AppText></>}<AppText muted>{w('नई सदस्यता और नवीनीकरण अभी उपलब्ध नहीं हैं।','New membership and renewal are not available yet.')}</AppText></Card><AppText variant='heading'>{w('सदस्यता इतिहास','Membership history')}</AppText></>} render={r=><Card><AppText variant='heading'>{r.membershipTier||'—'}</AppText><AppText>₹{Number(r.amount||0)/100} · {r.status||'—'}</AppText><AppText>{String(r.purchasedAt||'').slice(0,10)}</AppText></Card>}/>;}
